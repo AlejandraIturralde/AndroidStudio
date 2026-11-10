@@ -1,24 +1,31 @@
 package com.example.miprimerapp;
 
-
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
+
 import java.util.ArrayList;
 
 public class DynamicTable {
 
-    private static final int COLOR_CABECERA = Color.parseColor("#1A2142");
+    private static final int COLOR_CABECERA =
+            Color.parseColor("#1A2142");
 
-    private static final int COLOR_FILA_PAR = Color.parseColor("#FFFFFF");
+    private static final int COLOR_FILA_PAR =
+            Color.parseColor("#FFFFFF");
 
-    private static final int COLOR_FILA_IMPAR =Color.parseColor("#F8F2F8");
+    private static final int COLOR_FILA_IMPAR =
+            Color.parseColor("#F8F2B5");
+
     private final TableLayout tabla;
+
     private final Context contexto;
+
     private String[] cabecera;
 
     private ArrayList<String[]> datos;
@@ -27,25 +34,22 @@ public class DynamicTable {
 
     private TextView celda;
 
-    public DynamicTable(TableLayout tabla, Context contexto) {
+    public DynamicTable(TableLayout tabla, Context contexto){
         this.tabla = tabla;
         this.contexto = contexto;
     }
 
-    public void setCabecera(String[] cabecera){this.cabecera = cabecera;}
-
+    public void setCabecera(String[] cabecera){ this.cabecera = cabecera;}
     public void setDatos(ArrayList<String[]> datos){this.datos = datos;}
-
-    private void nuevaFila(){ fila = new TableRow(contexto);}
-
-    private void nuevaCelda(){
+    private void nuevaFila() {fila = new TableRow(contexto);}
+    private void nuevaCelda() {
         celda = new TextView(contexto);
         celda.setGravity(Gravity.CENTER);
         celda.setPadding(24,16,24,16);
         celda.setTextSize(14);
     }
-
-    private void crearCabecera(){
+    public void crearCabecera(){
+        nuevaFila();
         for(String titulo: cabecera){
             nuevaCelda();
             celda.setText(titulo);
@@ -57,14 +61,12 @@ public class DynamicTable {
         }
         tabla.addView(fila);
     }
-
     public void crearFilas(){
         int numeroFila = 0;
-        for (String[] datosfila: datos){
+        for(String[] datosfila: datos){
             nuevaFila();
             int colorFondo = (numeroFila % 2 == 0) ? COLOR_FILA_PAR : COLOR_FILA_IMPAR;
-            for(String dato: datosfila){
-                nuevaCelda();
+            for(String dato : datosfila){
                 celda.setText(dato);
                 celda.setTextSize(16);
                 celda.setBackgroundColor(colorFondo);
@@ -74,13 +76,10 @@ public class DynamicTable {
             numeroFila++;
         }
     }
-
     private TableRow.LayoutParams parametrosCelda(){
-    TableRow.LayoutParams parametros = new TableRow.LayoutParams();
-    parametros.setMargins(1, 1, 1,1);
-    parametros.weight = 1;
-    return parametros;
+        TableRow.LayoutParams parametros = new TableRow.LayoutParams();
+        parametros.setMargins(1,1,1,1);
+        parametros.weight = 1;
+        return parametros;
     }
-
-
 }
