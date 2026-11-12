@@ -32,9 +32,9 @@ public class FeedReaderDbHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public void OnDowngrade(SQLiteDatabase db, int oldVersion, int NewVersion){
+    public void OnDowngrade(SQLiteDatabase db, int oldVersion, int newVersion){
 
-        onUpgrade(db, oldVersion, NewVersion);
+        onUpgrade(db, oldVersion, newVersion);
     }
 
 

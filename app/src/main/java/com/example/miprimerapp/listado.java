@@ -49,6 +49,7 @@ public class listado extends AppCompatActivity {
     }
 
     private void TraerDatos(){
+        datos.clear();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         String[] projection = {
                 BaseColumns._ID,
@@ -59,7 +60,7 @@ public class listado extends AppCompatActivity {
                 FeedReaderContract.FeedEntry.column5,
                 FeedReaderContract.FeedEntry.column6,
         };
-        String sortOrder = FeedReaderContract.FeedEntry.column1 + "ASC";
+        String sortOrder = FeedReaderContract.FeedEntry.column1 + " ASC";
         try (Cursor cursor = db.query(
                 FeedReaderContract.FeedEntry.name_table,
                 projection,
@@ -74,24 +75,25 @@ public class listado extends AppCompatActivity {
                 fila[0] = String.valueOf(cursor.getLong(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry._ID)
                 ));
-                fila[1] = String.valueOf(cursor.getLong(
+                fila[1] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column1)
-                ));
-                fila[2] = String.valueOf(cursor.getLong(
+                );
+                fila[2] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column2)
-                ));
-                fila[3] = String.valueOf(cursor.getLong(
+                );
+                fila[3] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column3)
-                ));
-                fila[4] = String.valueOf(cursor.getLong(
+                );
+                fila[4] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column4)
-                ));
-                fila[5] = String.valueOf(cursor.getLong(
+                );
+                fila[5] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column5)
-                ));
-                fila[6] = String.valueOf(cursor.getLong(
+                );
+                fila[6] = cursor.getString(
                         cursor.getColumnIndexOrThrow(FeedReaderContract.FeedEntry.column6)
-                ));
+                );
+                datos.add(fila);
 
             }
 

@@ -16,14 +16,13 @@ import androidx.appcompat.app.AppCompatActivity;
 public class mainActivity extends AppCompatActivity {
 
     private EditText txtid;
-
     private EditText txtNombre, txtApellido, txtCedula;
     private EditText txtTelefono, txtCorreo, txtDireccion;
     FeedReaderDbHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         txtid = findViewById(R.id.txtid);
         txtNombre = findViewById(R.id.txtNombre);
@@ -38,7 +37,7 @@ public class mainActivity extends AppCompatActivity {
 
     }
 
-    public void onDestoy() {
+    public void onDestroy() {
         dbHelper.close();
         super.onDestroy();
     }
@@ -67,9 +66,9 @@ public class mainActivity extends AppCompatActivity {
         values.put(FeedReaderContract.FeedEntry.column5, correo);
         values.put(FeedReaderContract.FeedEntry.column6, direccion);
         long newRowId = db.insert(FeedReaderContract.FeedEntry.name_table,null,values);
-        if (newRowId == -1){
+        if (newRowId != -1){
             txtid.setText(String.valueOf(newRowId));
-            mostrarMansaje("Se guardo el registro con clave" + newRowId);
+            mostrarMensaje("Se guardo el registro con clave" + newRowId);
         }
     }
     public void Buscar(View vista){
@@ -128,7 +127,7 @@ public class mainActivity extends AppCompatActivity {
         }
     }
 
-    public void Actualizar(){
+    public void Actualizar(View vista){
         String id = leerId();
         if (id == null) return;
         String nombre = txtNombre.getText().toString().trim();
@@ -149,12 +148,48 @@ public class mainActivity extends AppCompatActivity {
         values.put(FeedReaderContract.FeedEntry.column4, telefono);
         values.put(FeedReaderContract.FeedEntry.column5, correo);
         values.put(FeedReaderContract.FeedEntry.column6, direccion);
-        String selection = FeedReaderContract.FeedEntry._ID + " + ?";
+        String selection = FeedReaderContract.FeedEntry._ID + " = ?";
         String[] selectionArgs = {id};
         int count = db.update(FeedReaderContract.FeedEntry.name_table, values,selection,selectionArgs);
         mostrarMensaje("Se actualizo" + count+ "registro(s)");
 
+    }
 
+    public void Eliminar(View vista){
+        String id = leerId();
+        if (id == null) return;
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        String selection = FeedReaderContract.FeedEntry._ID + "= ?";
+        String[] selectionArgs = {id};
+        int deletedRows = db.delete(FeedReaderContract.FeedEntry.name_table,selection,selectionArgs);
+        if (deletedRows > 0) {
+            limpiarCampos();
+            mostrarMensaje("Se elimino " + deletedRows + "registro(s)");
+        } else{mostrarMensaje("No se encontro ");}
+    }
+
+    public String leerId(){
+        String id = txtid.getText().toString().trim();
+        if(id.isEmpty()){
+            mostrarMensaje("Ingrese el Id del registro");
+            return null;
+        }
+        return id;
+    }
+
+    public void limpiarCampos(){
+        txtid.setText("");
+        txtNombre.setText("");
+        txtApellido.setText("");
+        txtCedula.setText("");
+        txtCorreo.setText("");
+        txtTelefono.setText("");
+        txtDireccion.setText("");
+    }
+
+    private void mostrarMensaje(String mensaje){
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
     }
 
 }

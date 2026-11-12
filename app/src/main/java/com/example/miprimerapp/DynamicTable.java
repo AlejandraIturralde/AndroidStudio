@@ -47,6 +47,7 @@ public class DynamicTable {
         celda.setGravity(Gravity.CENTER);
         celda.setPadding(24,16,24,16);
         celda.setTextSize(14);
+        celda.setSingleLine(true);
     }
     public void crearCabecera(){
         nuevaFila();
@@ -61,25 +62,35 @@ public class DynamicTable {
         }
         tabla.addView(fila);
     }
-    public void crearFilas(){
+
+    public void crearFilas() {
         int numeroFila = 0;
-        for(String[] datosfila: datos){
+
+        for (String[] datosfila : datos) {
             nuevaFila();
-            int colorFondo = (numeroFila % 2 == 0) ? COLOR_FILA_PAR : COLOR_FILA_IMPAR;
-            for(String dato : datosfila){
+
+            int colorFondo = (numeroFila % 2 == 0)
+                    ? COLOR_FILA_PAR
+                    : COLOR_FILA_IMPAR;
+
+            for (String dato : datosfila) {
+                nuevaCelda();
+
                 celda.setText(dato);
                 celda.setTextSize(16);
                 celda.setBackgroundColor(colorFondo);
+
                 fila.addView(celda, parametrosCelda());
             }
+
             tabla.addView(fila);
             numeroFila++;
         }
     }
+
     private TableRow.LayoutParams parametrosCelda(){
         TableRow.LayoutParams parametros = new TableRow.LayoutParams();
         parametros.setMargins(1,1,1,1);
-        parametros.weight = 1;
         return parametros;
     }
 }

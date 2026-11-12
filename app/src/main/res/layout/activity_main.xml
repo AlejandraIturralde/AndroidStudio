@@ -1,122 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Formulario de Registro"
-        android:textSize="26sp"
-        android:fontFamily="serif"
-        android:textColor="#45404B"
-        android:layout_marginTop="70dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <EditText
-        android:id="@+id/txtNombre"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="40dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
-        android:hint="Ingrese su nombre"
-        android:inputType="textPersonName"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/textView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <EditText
-        android:id="@+id/txtApellido"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:hint="Ingrese su apellido"
-        android:inputType="textPersonName"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/txtNombre"
-        app:layout_constraintStart_toStartOf="@id/txtNombre"
-        app:layout_constraintEnd_toEndOf="@id/txtNombre" />
-
-    <EditText
-        android:id="@+id/txtCedula"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:hint="Ingrese su cédula"
-        android:inputType="number"
-        android:maxLength="10"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/txtApellido"
-        app:layout_constraintStart_toStartOf="@id/txtNombre"
-        app:layout_constraintEnd_toEndOf="@id/txtNombre" />
-
-    <EditText
-        android:id="@+id/txtTelefono"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:hint="Ingrese su teléfono"
-        android:inputType="phone"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/txtCedula"
-        app:layout_constraintStart_toStartOf="@id/txtNombre"
-        app:layout_constraintEnd_toEndOf="@id/txtNombre" />
-
-    <EditText
-        android:id="@+id/txtCorreo"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:hint="Ingrese su correo electrónico"
-        android:inputType="textEmailAddress"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/txtTelefono"
-        app:layout_constraintStart_toStartOf="@id/txtNombre"
-        app:layout_constraintEnd_toEndOf="@id/txtNombre" />
-
-    <EditText
-        android:id="@+id/txtDireccion"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:hint="Ingrese su dirección"
-        android:inputType="textPostalAddress"
-        android:textColor="#333333"
-        android:textColorHint="#757575"
-        app:layout_constraintTop_toBottomOf="@id/txtCorreo"
-        app:layout_constraintStart_toStartOf="@id/txtNombre"
-        app:layout_constraintEnd_toEndOf="@id/txtNombre" />
-
+    android:fillViewport="true"
+    android:background="#F8F2F8">
 
     <LinearLayout
-        android:id="@+id/contenedorBotones"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp"
         android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/txtDireccion"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:padding="30dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Formulario de Registro"
+            android:textSize="26sp"
+            android:fontFamily="serif"
+            android:textColor="#45404B"
+            android:gravity="center"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="25dp" />
+
+        <EditText
+            android:id="@+id/txtid"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="ID del registro"
+            android:inputType="number"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtNombre"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su nombre"
+            android:inputType="textPersonName"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtApellido"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su apellido"
+            android:inputType="textPersonName"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtCedula"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su cédula"
+            android:inputType="number"
+            android:maxLength="10"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtTelefono"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su teléfono"
+            android:inputType="phone"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su correo electrónico"
+            android:inputType="textEmailAddress"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/txtDireccion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Ingrese su dirección"
+            android:inputType="textPostalAddress"
+            android:textColor="#333333"
+            android:textColorHint="#757575" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:orientation="horizontal">
 
             <Button
@@ -126,7 +106,8 @@
                 android:layout_weight="1"
                 android:text="Guardar"
                 android:textAllCaps="false"
-                android:backgroundTint="#6750A4" />
+                android:backgroundTint="#6750A4"
+                android:onClick="Guardar" />
 
             <Button
                 android:id="@+id/btnActualizar"
@@ -136,7 +117,8 @@
                 android:layout_marginStart="8dp"
                 android:text="Actualizar"
                 android:textAllCaps="false"
-                android:backgroundTint="#6750A4" />
+                android:backgroundTint="#6750A4"
+                android:onClick="Actualizar" />
 
         </LinearLayout>
 
@@ -152,17 +134,20 @@
                 android:layout_weight="1"
                 android:text="Buscar"
                 android:textAllCaps="false"
-                android:backgroundTint="#6750A4" />
+                android:backgroundTint="#6750A4"
+                android:onClick="Buscar" />
 
             <Button
                 android:id="@+id/btnEliminar"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#6750A4"
                 android:text="Eliminar"
                 android:textAllCaps="false"
-                android:backgroundTint="#B34864" />
+                android:onClick="Eliminar" />
+
 
         </LinearLayout>
 
@@ -172,9 +157,9 @@
             android:layout_height="wrap_content"
             android:text="Listar personas"
             android:textAllCaps="false"
-            android:backgroundTint="#6750A4" />
+            android:backgroundTint="#6750A4"
+            android:onClick="Listar" />
 
     </LinearLayout>
 
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

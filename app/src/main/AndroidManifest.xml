@@ -16,10 +16,7 @@
             android:name=".listado"
             android:exported="false" />
         <activity
-            android:name=".Activity_listados"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
+            android:name=".mainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
